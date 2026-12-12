@@ -1,0 +1,61 @@
+server:
+  port: ${SERVER_PORT:8085}
+
+spring:
+  application:
+    name: synthetic-ops-data-generator
+  datasource:
+    url: ${DB_URL:jdbc:h2:file:./data/opsdb;AUTO_SERVER=TRUE;DB_CLOSE_DELAY=-1}
+    username: ${DB_USERNAME:sa}
+    password: ${DB_PASSWORD:}
+    driver-class-name: ${DB_DRIVER:org.h2.Driver}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        jdbc:
+          batch_size: 500
+          batch_versioned_data: true
+        order_inserts: true
+        order_updates: true
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+generator:
+  auto-run-on-startup: true
+  storage-root: ./storage
+  batch-size: 500
+  session-count: 5000
+  expired-session-percentage: 70
+  audit-log-count: 3000
+  stale-soft-deleted-percentage: 60
+  incoming-file-count: 40
+  stale-incoming-percentage: 65
+  orphan-tmp-file-count: 15
+  fresh-tmp-file-count: 5
+  old-archive-zip-count: 10
+  recent-archive-zip-count: 5
+  drip-mode:
+    enabled: false
+    cron: "0 */2 * * * *"
+    session-count: 25
+    audit-log-count: 15
+    incoming-file-count: 3
+    orphan-tmp-file-count: 1
+    fresh-tmp-file-count: 1
+    old-archive-zip-count: 1
+    recent-archive-zip-count: 0
+  thresholds:
+    session-expired-days: 7
+    audit-log-purge-days: 30
+    incoming-archive-hours: 24
+    orphan-tmp-minutes: 60
+    archive-purge-days: 30
+
+logging:
+  level:
+    com.ops.generator: INFO
